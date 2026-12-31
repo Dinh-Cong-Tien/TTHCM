@@ -196,7 +196,7 @@ export default function App() {
     ['review', `Câu đã làm sai (${wrong.size})`],
   ];
   return (
-    <div className="wrap">
+    <div className={'wrap' + (page === 'theory' ? ' wide' : '')}>
       <header>
         <h1>Ôn tập Tư tưởng Hồ Chí Minh</h1>
         <p className="muted">{QUESTIONS.length} câu trắc nghiệm, chia theo 6 chương · mỗi câu giải thích cả 4 phương án.</p>
