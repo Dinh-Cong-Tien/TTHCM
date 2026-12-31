@@ -2,6 +2,7 @@ import { useMemo, useState } from 'react';
 import QUESTIONS from './data/questions.json';
 import { CHAPTERS, SETS } from './chapters';
 import QuestionCard from './QuestionCard';
+import Theory from './Theory';
 import { loadWrong, saveWrong } from './store';
 import { FORMULAS } from './data/formulas';
 
@@ -185,9 +186,10 @@ function Review({ wrong, record, clear }) {
 }
 
 export default function App() {
-  const [page, setPage] = useState('study');
+  const [page, setPage] = useState('theory');
   const { wrong, record, clear } = useWrong();
   const NAV = [
+    ['theory', 'Lý thuyết'],
     ['study', 'Ôn theo chương'],
     ['formula', 'Công thức & sơ đồ'],
     ['exam', 'Thi thử'],
@@ -204,6 +206,7 @@ export default function App() {
           <button key={id} className={'tab' + (page === id ? ' on' : '')} onClick={() => setPage(id)}>{label}</button>
         ))}
       </nav>
+      {page === 'theory' && <Theory />}
       {page === 'study' && <Study record={record} />}
       {page === 'formula' && <Formulas />}
       {page === 'exam' && <Exam record={record} />}
