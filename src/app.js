@@ -172,12 +172,17 @@ document.addEventListener('click', (e) => {
 });
 
 // ---------- Công thức & sơ đồ ----------
+const fsym = (t) => esc(t).replace(/_\{([^}]*)\}/g, '<sub>$1</sub>');
 function renderFormulas() {
-  $('#formulas').innerHTML = `<h1>${esc(SUB.formulaTab)}</h1><p class="lead">Các công thức, sơ đồ và danh sách cần thuộc lòng, rút ra từ slide bài giảng, xếp theo chương.</p>`
+  $('#formulas').innerHTML = `<h1>${esc(SUB.formulaTab)}</h1><p class="lead">Các công thức, sơ đồ và danh sách cần thuộc lòng, rút ra từ slide bài giảng, xếp theo chương. Chữ viết tắt lấy đúng như trong slide.</p>`
+    + `<p class="fkey"><b>Ký hiệu:</b> <b>=</b> gồm / là · <b>+</b> và, kết hợp với · <b>→</b> dẫn tới, chuyển sang · <b>=&gt;</b> kết quả là</p>`
     + CHS.map((ch) => {
       const list = SUB.formulas.filter((x) => x.ch === ch); if (!list.length) return '';
       return `<div class="sechead"><h2>Chương ${ch}. ${esc(CH[ch].title)}</h2></div><div class="fgrid">`
-        + list.map((x) => `<div class="fc"><p class="ft">${esc(x.title)}</p><pre class="fpre">${esc(x.f.join('\n'))}</pre>${x.note ? `<p class="fnote">${esc(x.note)}</p>` : ''}</div>`).join('') + '</div>';
+        + list.map((x) => `<div class="fc"><p class="ft">${esc(x.title)}</p>`
+          + x.f.map((r) => Array.isArray(r) ? `<p class="fl">${esc(r[0])}</p><p class="f">${fsym(r[1])}</p>` : `<p class="f">${fsym(r)}</p>`).join('')
+          + (x.k && x.k.length ? `<ul>${x.k.map(([a, b]) => `<li><b>${fsym(a)}</b>: ${fsym(b)}</li>`).join('')}</ul>` : '')
+          + (x.note ? `<p class="fnote">${esc(x.note)}</p>` : '') + '</div>').join('') + '</div>';
     }).join('');
 }
 renderFormulas();

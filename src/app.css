@@ -260,3 +260,5 @@ table{font-size:13.5px}.stack thead{display:none}.stack tr{display:grid;padding-
 .bigcard .more{color:var(--mute);font-size:13.5px}
 .focus2.three{grid-template-columns:repeat(3,minmax(0,1fr))}
 @media(max-width:900px){.focus2.three{grid-template-columns:minmax(0,1fr)}}
+.fc p.f{white-space:normal;overflow-x:visible;font-size:17px}
+.fkey{margin:0 0 18px;padding:10px 14px;background:var(--surf);border-radius:12px;font-size:14.5px;color:var(--mute)}.fkey b{color:var(--ink)}
